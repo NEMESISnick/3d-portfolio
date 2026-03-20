@@ -12,30 +12,6 @@ const Contacts = () => {
     setFormdata({...formdata, [e.target.name] : e.target.value})
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setisLoading(true);
-    
-    try {
-      await emailjs.send("service_wqhv6re", "template_3qdm0ne", {
-        from_name: formdata.name,
-        to_name: "nick",
-        from_email: formdata.email,
-        to_email: "nikunjraghav14@gmail.com",
-        message: formdata.message,
-    }, "TpNZXl_Jvs_csfSLw");
-    setisLoading(false);
-    alert("success");
-    } catch (error) {
-      setisLoading(false);
-      console.log(error);
-      alert("failed");
-    }
-    //service_wqhv6re
-    //template_3qdm0ne
-    //TpNZXl_Jvs_csfSLw
-  }
-
 
   return (
     <section className='relative flex items-center c-space section-spacing'>
@@ -45,7 +21,7 @@ const Contacts = () => {
           <h2 className='text-heading'>Let's Talk</h2>
           <p className='font-normal text-neutral-400 '>Whether you are looking to build a new website, improve your existing platform, or bring a unique project to life, I'm here to help</p>
         </div>
-        <form className='w-full' onSubmit={handleSubmit}>
+        <form className='w-full'>
           <div className='mb-5'>
             <label htmlFor='name' className='field-label'>Full Name</label>
             <input id='name' name='name' type='text' className='field-input field-input-focus' required autoComplete='name' value={formdata.name} onChange={handleChange}></input>
